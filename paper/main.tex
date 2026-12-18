@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc,osf]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{164B53}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Two conditioning limits for the FK-Ising incipient infinite cluster},
+pdfauthor={K. Huebner}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two conditioning limits for the FK-Ising IIC}
+\fancyhead[R]{\small K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\con}{\longleftrightarrow}
+\newcommand{\ph}{\phi_{K_c}}
+\newcommand{\iic}{\phi^\infty}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\FKcap}{Cap_{FK}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Two conditioning limits for the\\[4pt] FK-Ising incipient infinite cluster\par}
+\vspace{11pt}
+{\large K. H\"ubner\par}
+\vspace{3pt}
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}\par}
+\end{center}
+\begin{abstract}
+For nearest-neighbour FK-Ising on $\Z^d$, $d\ge3$, we prove that conditioning the origin to reach the boundary of a cube gives the incipient infinite cluster of Panis whenever the radius tends to infinity and the coupling tends to criticality. The coupling may approach criticality from either side, with no restriction on the relative speeds. Conditioning on percolation and approaching criticality from above gives the same law. This answers the two conditioning questions of Panis. We expose earlier target clusters in a fixed order and compare weighted visits of two random currents at separated scales. In dimensions three and four the critical bubble diverges. In higher dimensions we retain visits near the current backbone and use summability of the bubble to control the discarded mass. We also obtain conditioning limits for half-spaces and new expressions for the FK capacity of a finite set.
+\end{abstract}
+
+\section{Conditioning at a distant boundary}
+Let $\phi_K$ be the infinite-volume random-cluster measure on the edges of $\Z^d$ with $q=2$ and $p=1-e^{-2K}$. The corresponding Gibbs weight is proportional to $\exp(K\sum_{\{u,v\}}\sigma_u\sigma_v)$ with each nearest-neighbour bond counted once and no field. Write $K_c$ for the critical coupling, $Q_R=[-R,R]^d\cap\Z^d$ and $\partial Q_R=\{u:\abs{u}_\infty=R\}$ for integer $R\ge1$. Convergence of measures means convergence on every finite edge set.
+
+Romain Panis \cite[Theorems 1.1 and 1.2]{P} constructed the incipient infinite cluster (IIC)
+\[
+ \iic=\lim_{|z|\to\infty}\ph(\,\cdot\mid 0\con z)
+\]
+and obtained the same law by a susceptibility-weighted average from below. A distant boundary presents a different conditioning problem. Summing the point events weights each configuration by the number of boundary vertices reached. The event that the cluster reaches the boundary counts it once. Moreover, the mixing theorem in \cite[Theorem 2.5]{P} concerns couplings at or below $K_c$. Its absolute error does not give a relative bound for conditioning on rare events.
+
+\begin{theorem}\label{t:main}
+Let $d\ge3$, $K_n\to K_c$ and $r_n\to\infty$ through positive integers. Then
+\begin{align}
+ \phi_{K_n}(\,\cdot\mid 0\con\partial Q_{r_n})&\longrightarrow\iic,\label{e:arm}\\
+ \lim_{K\downarrow K_c}\phi_K(\,\cdot\mid 0\con\infty)&=\iic .\label{e:ord}
+\end{align}
+In the first limit there is no restriction on the relative speeds. In the second, $K>K_c$.
+\end{theorem}
+
+Panis poses \textbf{Open Problems 1 and 2} in \cite[\S1.4.1, pp.~7--8]{P}. Equation~\eqref{e:arm} at $K_n=K_c$ answers his (1.25), and \eqref{e:ord} answers his (1.26). We prove a more general statement. For $|\theta|_2=1$ put $H(\theta,r)=\{v\in\Z^d:\theta\cdot v\ge r\}$.
+\begin{theorem}\label{t:flat}
+Let $d\ge3$, $K_n\to K_c$ and let $T_n$ be a nonempty union of at most $k$ half-spaces $H(\theta_{i,n},r_{i,n})$, with $k$ fixed and $\min_i r_{i,n}\to\infty$. For $p_n(a)=\phi_{K_n}(a\con T_n)$ and every fixed $a\in\Z^d$,
+\[
+ \frac{p_n(a)}{p_n(0)}\to1,\qquad
+ \phi_{K_n}(\,\cdot\mid a\con T_n)\longrightarrow\iic_a ,
+\]
+where $\iic_a$ denotes the translate of $\iic$ rooted at $a$.
+\end{theorem}
+
+The main difficulty is to show that shifting the root cannot amplify the probability of a hit. For a single half-space, any persistent amplification propagates to a whole sector. We rule it out by estimating a second moment after averaging across widely separated radii. Once the ratios are one, the same argument identifies the conditional law.
+
+\paragraph{Related work.}
+The construction from above has an analogue for high-dimensional independent percolation \cite{CCHS}. For FK-Ising, one-arm probabilities and their scaling are studied in \cite{EGPS,Pei,LMX}. We use the proved bubble divergence for $d=3,4$ and two-sided critical two-point bounds for $d>4$ \cite{DP}. No conjectured one-arm exponent or scaling relation is assumed. The current representation and the coupling with FK are standard \cite{D,LW,P}. Our use of a common unexplored edge set in higher dimensions is closely related to \cite[(4.43)--(4.44)]{P}. For backbone estimates we use first arrivals as in \cite[Appendix A]{CGLZ}. There the FK capacity concerns a fixed finite set and a distant point. Section~\ref{s:capacity} relates that capacity to the two limits here.
+
+\section{Finite switching and ordered exploration}\label{s:finite}
+We use the agreement of free and wired bulk FK laws, critical nonpercolation and uniqueness of the critical spin state \cite{Bod,ADS,Rao,P}. In particular the bulk laws converge locally as $K\to K_c$, by the free and wired finite-volume bounds. Put
+\[
+ G(u)=\ph(0\con u)=\langle \sigma_0\sigma_u\rangle_{K_c},
+ \quad G(A)=\langle\textstyle\prod_{a\in A}\sigma_a\rangle_{K_c}
+\]
+for even finite sets $A$. We have $G(u)>0$ and $G(u)\to0$ as $|u|_\infty\to\infty$. We will use the fixed-shift ratio
+\begin{equation}\label{e:shift}
+ G(v-u)/G(v)\longrightarrow1\qquad (|v|_\infty\to\infty)
+\end{equation}
+from \cite[Lemma A.2]{CGLZ}. It also follows by toggling a fixed path from $0$ to $u$ in the two limits of \cite[Theorem 3.1]{P}, since the susceptibility-weighted mean of the toggle is one by translation.
+
+\subsection{Currents}
+Use free boundary conditions on each finite graph $D$. Write $G_D(A)$ for its spin moments at the coupling under consideration. Juxtaposed labels in a source set denote symmetric difference. A current $n$ assigns nonnegative integers to edges with weight $\prod_e K^{n_e}/n_e!$. Its sources are the odd-degree vertices. Its mass at sources $A$, divided by the sourceless mass, is $G_D(A)$. Denote independent normalized currents of sources $A,B$ by $\Prob_D^{A,B}$. In mass identities any missing vertex or impossible source pair contributes zero without evaluating a conditional law of zero mass.
+
+Write $N=n_1+n_2$ and $I_u=\ind_{\{0\con u\text{ in }N\}}$, with $I_0=1$, and use zero for a missing $u$. For any bounded test $F$ of total counts, switching gives
+\begin{equation}\label{e:switch}
+ G_D(0z)\E_D^{0z,\varnothing} [I_uF(N)]
+ = G_D(uz)G_D(0u)\E_D^{uz,0u} [F(N)].
+\end{equation}
+Indeed, for fixed total counts one may exchange the colours of labelled copies along a path. The reverse connection is forced by the $0u$ sources. Switching $uv$ on $\{I_uI_v=1\}$ and dropping the event then gives
+\begin{equation}\label{e:two}
+ G_D(0z)\E_D^{0z,\varnothing} [I_u I_v]
+ \le G_D(uv)G_D(0zuv).
+\end{equation}
+For an even set $A$ and distinct $y,z$ outside it,
+\begin{equation}\label{e:leb}
+ 0\le G_D(Ayz)-G_D(A)G_D(yz)
+ \le\sum_{i\in A}G_D(yi)G_D((A\setminus\{i\})z).
+\end{equation}
+The difference is the normalized mass at sources $Ayz,\varnothing$ with $y$ disconnected from $z$. Then $y$ must reach some $i\in A$. Switch that pair and drop the event. In particular a four-spin moment is bounded above by the sum of the three pair products, also for coinciding labels by cancellation.
+
+Put $t=\tanh K$. The parity $b_e=n_e\bmod 2$ has weights proportional to $\prod t^{b_e}$ at the prescribed sources. Given parities, counts are independent with the respective factorial weights restricted to those parities. For a finite edge set $H$ let $\partial H$ be its odd vertices. Toggling $H$ gives
+\begin{equation}\label{e:toggle}
+ w_H(b)=\prod_{e\in H} t^{1-2b_e},\qquad
+ \E_D^A w_H=G_D(A\triangle\partial H)/G_D(A).
+\end{equation}
+The functions $w_H$ for subsets of a fixed window form a basis, since $t\ne1/t$. Thus ratios of ordinary even moments identify local laws for fixed sources. Write $\eta$ and $\eta_{0u}$ for the critical sourceless and $0u$ laws. By \cite[Theorem 3.1]{P}, $\eta_{0u}\to\alpha$ locally as $|u|_\infty\to\infty$, where $\alpha$ is the current from $0$ to infinity.
+
+Adding independent Bernoulli-$t$ edges to the odd edges of a current with two sources gives FK conditioned on connecting the sources. Indeed, inside an open graph $\omega$ the number of parity patterns is zero unless the pair connects, and otherwise $2^{|\omega|-|V|+k(\omega)}$, where $k$ counts all components. Multiplying by $t^{|\omega|}(1-t)^{|E|-|\omega|}$ proves the assertion. This is equivalent to sprinkling the full support at rate $1-e^{-K}$ as in \cite[Proposition 2.6]{P}. The full support is contained in the sprinkled graph in the latter coupling. At criticality for a fixed pair the infinite-volume coupling follows by free exhaustion since the normalizing connection probability converges. Thus the $0u$ current connects its sources by a finite path almost surely. Indeed its components are finite by critical FK nonpercolation and conditioning on a positive-probability event, and each finite component has an even number of sources.
+
+\subsection{Exposing targets once}
+
+Consider any nonempty targets $T_n$ escaping every finite set. Set $p_n(a)=\phi_{K_n}(a\con T_n)$ as before. Every $p_n(a)$ tends to zero. Indeed, a hit forces exit from a fixed box about $a$ for all large $n$. First take $n\to\infty$ in this local upper bound, then use critical nonpercolation. The ratios $p_n(u)/p_n(0)$ are bounded above and below by positive constants depending on $u$, by applying positive association to the connection from $0$ to $u$ and a hit from either endpoint. On a subsequence put
+\[
+ a_u=\lim_n p_n(u)/p_n(0),\qquad a_0=1 .
+\]
+We work along subsequences whenever necessary.
+
+For fixed $n$, approximate by a large free box $\Lambda$ at $K_n$, with targets $T_n\cap\Lambda$. The hit probability tends to the bulk value under free exhaustion, by monotonicity and approximation from below by paths in a fixed intermediate box. Joint probabilities with a cylinder also converge, since the error of this path approximation is bounded by the difference in hit probabilities. Choose the boxes diagonally with errors $o(p_n(0))$ for every fixed site and cylinder. Write $p(a)$ for the finite hit probability.
+
+Order the targets as $z_1,\ldots,z_l$. For index $j$ expose the complete FK clusters of all earlier targets and let $D_j$ be the remaining induced graph. Given this exposure the law in $D_j$ is free, since all its edges towards the removed set are closed. The conditional probability that $j$ is the first target in the cluster of $a$ is
+$\ind_{\{a,z_j\in D_j\}}G_{D_j}(az_j)$. Hence
+\begin{equation}\label{e:partition}
+ p(a)=\sum_j\E\big[\ind_{\{a,z_j\in D_j\}}G_{D_j}(az_j)\big].
+\end{equation}
+The expectation for each $j$ uses the unconditional exposure. We may include a test of the exposed history in this disintegration.
+
+Use the summands in \eqref{e:partition}, divided by $p(a)$, as weights on indices and histories. In the chosen $D_j$ sample two independent currents of sources $az_j,\varnothing$, extending by zeros elsewhere. Call this the experiment rooted at $a$. For each finite vertex set $W$,
+\begin{equation}\label{e:alive}
+ \Prob_{\mathrm{mix},a}(W\not\subseteq D_j)\le\sum_{b\in W}p(b).
+\end{equation}
+In fact, on a hit from $a$, a previously deleted $b$ belongs to a different hitting cluster. Expose the cluster of $a$ first in the original graph. On its complement the probability that $b$ hits is at most $p(b)$ by free domain monotonicity. Dividing by $p(a)$ and summing proves \eqref{e:alive} with no dependence on the number of targets. Sprinkling the first current and restoring the exposure gives the exact conditioned FK law by construction.
+
+\begin{lemma}\label{l:mix}
+In the experiment rooted at zero, denote limits of expectations by $\E_*$ after simultaneous subsequence extraction. Then
+\begin{align}
+ \E_* I_u &=G(u)a_u,\label{e:one}\\
+ \E_* I_u I_v
+ &\le G(u-v)\big(G(u)a_v+G(v)a_u+G(u-v)\big).\label{e:joint}
+\end{align}
+If all $a_u=1$, for every bounded total-count cylinder $F$,
+\begin{equation}\label{e:id}
+ \lim_{|u|_\infty\to\infty}\frac{\E_*[I_u F(N)]}{G(u)}
+ =(\eta\otimes\alpha)[F(n_1+n_2)] .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extract local limits $\lambda_u$ of the first currents in the experiments rooted at $u$ for every fixed $u$. This is possible by compactness of parity patterns and the uniform conditional factorial tails. The second current converges to $\eta$ independently of the first. Indeed, retain a fixed large cube in $D_j$, losing $o(1)$ probability by \eqref{e:alive}. Even moments in any such domain are between those in the cube and in the full lattice at $K_n$ by Griffiths monotonicity. Send $n$ to infinity first, then enlarge the cube. Formula \eqref{e:toggle} gives uniform local convergence in this order, including for a fixed pair $0u$ whose denominator is bounded below by the correlation along a fixed path. This proves the claimed independence even after mixing.
+
+We extract all finite joint moments of the visit indicators, and their products with cylinder indicators, on the same subsequence. The notation $\E_*$ records these numerical limits. It entails no claim that connectivity survives a weak limit. Switching in each domain by \eqref{e:switch} changes the mixture to the one rooted at $u$, with an extra factor $p(u)G_{D_j}(0u)/p(0)$. A zero original pair weight gives zero switched mass. The domain comparison just proved yields
+\begin{equation}\label{e:root}
+ \E_*[I_u F(N)]=a_uG(u)(\lambda_u\otimes\eta_{0u})[F(n_1+n_2)] .
+\end{equation}
+This proves \eqref{e:one}. In \eqref{e:two} expand the four-spin bound using \eqref{e:leb}. Replace each physical pair by its full-lattice upper bound at $K_n$. Sum the pair involving $z_j$ by \eqref{e:partition}, dropping extra survival requirements. This gives \eqref{e:joint}.
+
+Suppose now that $a\equiv1$. To prove $\lambda_u\to\eta$ fix a window and $H$ in it. Set $A=\partial H$ and take $u$ outside the window. Retain a large fixed cube containing both, using \eqref{e:alive}. Apply \eqref{e:leb} to the numerator $G_{D_j}(Auz_j)$ in \eqref{e:toggle}. Pairing $z_j$ with some member of $A\setminus\{i\}$ by switching bounds the remaining moment by $\sum_{k\in A\setminus\{i\}}G_{D_j}(kz_j)$. After cancellation of the denominator with the mixture weight, the error is bounded by
+\[
+ \sum_{i\in A}\langle\sigma_u\sigma_i\rangle_{K_n}
+       \sum_{k\in A\setminus\{i\}}p(k)/p(u).
+\]
+The main term tends to $G(A)$ by the cube comparison. Since the ratios tend to one the limiting error vanishes as $|u|_\infty\to\infty$. The parity basis now proves the claim. Use $\eta_{0u}\to\alpha$ in \eqref{e:root}.
+\end{proof}
+
+\section{An averaging criterion}\label{s:averaging}
+
+Let $S_R$ be finite sets on which $a_u\ge c\ge1$, and let $b_u>0$. Along an unbounded sequence of radii assume $D_R=\sum_{S_R} b_u G(u)\to\infty$. Put
+\[
+ U_R=D_R^{-1}\sum_{u\in S_R} b_u I_u/a_u .
+\]
+The limiting mean is one. For each fixed $u$, \eqref{e:joint} gives
+\begin{equation}\label{e:row}
+ \limsup_R \E_*[I_u U_R]\le G(u),\qquad
+ \limsup_R \E_*[U_r U_R]\le 1/c\quad(r\ \text{fixed}).
+\end{equation}
+In fact, divide the bound on $\E_* I_u I_v$ by $a_v G(v)$. The leading term tends to $G(u)$ by \eqref{e:shift}. Both other terms vanish since $a_v\ge1$ on the sets and $G(v)\to0$. The normalized weights of every fixed finite set tend to zero. Summing the first bound over $S_r$ proves the second.
+
+\begin{lemma}\label{l:criterion}
+Suppose for every $\epsilon>0$ there are variables $0\le V_R\le U_R$ on the finite experiments, for arbitrarily large admissible radii, such that
+\begin{equation}\label{e:trim}
+ \E_*(U_R-V_R)\le\epsilon,\qquad
+ \E_* V_R^2\le C_\epsilon
+\end{equation}
+with $C_\epsilon$ independent of these radii. Use a further subsequence for their joint moments if necessary. Then $c\le1$. If $a\equiv1$, these experiments give the IIC after sprinkling and restoration.
+\end{lemma}
+\begin{proof}
+For $\delta>0$ choose $k$ increasing admissible radii with all limiting cross moments of $U_R$ at most $1/c+\delta$, using \eqref{e:row} finitely many times at each step. The average $\overline V$ of the corresponding $V_R$ satisfies, for $0<\epsilon<1$,
+\[
+ (1-\epsilon)^2\le\E_*\overline V^2\le C_\epsilon/k+1/c+\delta.
+\]
+Let $k\to\infty$, then $\delta,\epsilon\to0$. This excludes $c>1$.
+
+When $a\equiv1$, take $c=1$. Then $\E_*(\overline V-1)^2\le C_\epsilon/k+\delta+2\epsilon$.
+For $|F|\le1$ as in \eqref{e:id}, the limiting expectations of $U_RF(N)$ converge to the right side of \eqref{e:id} by weighted averaging. The selected radii may all be taken beyond any fixed cutoff. Replacing the average of $U_R$ by $\overline V$ costs at most $\epsilon$ in this expectation. Cauchy--Schwarz removes $\overline V$ with error at most $(C_\epsilon/k+\delta+2\epsilon)^{1/2}$. Consequently the sums under $\lambda_0\otimes\eta$ and $\alpha\otimes\eta$ agree in law.
+
+For clarity, testing zero total counts on edges $H$ gives for the first sum
+\[
+ \lambda_0(b|_H=0)\,(\operatorname{sech} K_c)^{|H|}\,\eta(n|_H=0).
+\]
+The vacuum factor is at least $\exp(-K_c|H|)$ by deleting the edges in the spin partition sum. Cancel the common positive factors and use inclusion-exclusion to identify all parity patterns. Thus $\lambda_0=\alpha$ by the conditional count laws. Sprinkling gives $\iic$ by the point construction of \cite{P}, and restoration changes a fixed window with probability tending to zero by \eqref{e:alive}.
+\end{proof}
+
+\section{The two bubble regimes}\label{s:bubble}
+We verify Lemma~\ref{l:criterion} in the two cases needed. In the first, $a\equiv1$. In the second, for some unit vector $\theta$, $h>0$ and $c>1$,
+\begin{equation}\label{e:sector}
+ \theta\cdot u>h\ \Longrightarrow\ a_u\ge c,\qquad
+ \theta\cdot u>\theta\cdot v\ \Longrightarrow\ a_u\ge a_v .
+\end{equation}
+In the first case we can also use \eqref{e:sector} with arbitrary $\theta,h$ and $c=1$. Distances without subscript below are in the maximum norm.
+
+\subsection{Divergent bubble, \texorpdfstring{$d=3,4$}{d = 3, 4}}
+Let $B_R=\sum_{v\in Q_R}G(v)^2$. By \cite[Theorem 1.8]{DP}, $B_R\to\infty$. Use $b_u=G(u)$, $S_R=Q_R\cap\{u:\theta\cdot u>h\}$. Then
+\begin{equation}\label{e:share}
+ D_R\asymp B_R,\qquad B_{2R}\le C B_R
+\end{equation}
+for large $R$. To see this, write $g_r=G(re_1)$. The Messager--Miracle-Sol\'e comparisons \cite[Proposition 5.1]{ADC} give $g_{\abs{u}_1}\le G(u)\le g_{\abs{u}}$ with $g_r$ nonincreasing. The $\ell^1$ ball of radius $R$ gives $R^d g_R^2\le C B_R$, which implies doubling. On each large shell $|u|=s$ a face perpendicular to a largest signed coordinate of $\theta$ has at least $c_d s^{d-1}$ points in the sector, by restricting the transverse coordinates to a sufficiently small fraction of $s$. These points contribute at least $c_d s^{d-1}g_{ds}^2$. Grouping the upper sum $\sum_{j\le R}j^{d-1}g_j^2$ into blocks $ds\le j<d(s+1)$ proves the first comparison up to a fixed additive cost.
+
+Take $V_R=U_R$. In \eqref{e:joint} cancel a factor $a$ where present, and bound remaining reciprocals by one. For the two resulting terms related by symmetry use
+\[
+ \sum_{u,v\in Q_R} G(u)^2 G(v)G(u-v)\le B_R\sqrt{B_R B_{2R}} .
+\]
+Grouping by $u-v$ and using Cauchy--Schwarz gives
+$\sum_{u,v\in Q_R} G(u)G(v)G(u-v)^2\le B_R B_{2R}$.
+Division by $D_R^2$ proves \eqref{e:trim}.
+
+\subsection{Summable bubble, \texorpdfstring{$d>4$}{d > 4}}
+Here we use the proved critical bounds \cite[(1.11), Theorem 1.4]{DP}
+\begin{equation}\label{e:hd}
+ G(y)\asymp(1+|y|)^{2-d}.
+\end{equation}
+In particular $\sum_{Q_R}G\asymp R^2$ and $\sum_{|y|>L}G(y)^2\le C L^{4-d}$. Taking $b_u=1$ makes the mean grow before normalization, but the last term of \eqref{e:joint} would then cost order $R^d$ on a box. We control a truncated count instead.
+
+\paragraph{Backbone.}
+In each finite experiment follow the parity graph of the first current from $0$ to its target $z$, with fixed orders of incident edges. At each step inspect previously unexamined edges until the first odd one and traverse it. Stop at the first arrival at $z$. The unexamined parity graph has sources the current location and $z$, so the walk reaches $z$. Let $\Gamma$ denote the trail, using the same symbol for its vertex set. It may revisit vertices. Let $J_y=\ind_{\{y\in\Gamma\}}$. Extract moments jointly for all finite families of the $J_y$ and visit indicators by a diagonal subsequence. For fixed $u,L$ the distance test below is a finite product of $1-J_y$. No limiting trail is required.
+
+The two-visit estimate on a fixed graph is the chain bound in \cite[(4.16)]{Zah}, based on \cite[Proposition 4.6]{P}. We give the details to track its use after mixing. Our aim is to bound the mass discarded far from the trail uniformly after division by the unknown ratios $a_u$.
+
+\begin{lemma}\label{l:trim}
+In the limiting moments one has
+\begin{align}
+ \E_* J_y&\le G(y)a_y,\label{e:back1}\\
+ \E_* J_y J_w&\le G(y-w)(G(y)a_w+G(w)a_y),\label{e:back2}\\
+ \E_*\big[I_u\ind_{\{\mathrm{dist}(u,\Gamma)>L\}}\big]
+ &\le C\sum_{|y-u|>L}G(y)a_y G(y-u)^2\quad(L\ge1).\label{e:miss}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first inequality follows from $J_y\le I_y$. For distinct $y,w$ on a fixed domain consider the order $T_y<T_w<\infty$ of their first arrivals. Stop at the first visit to $y$. For a given prefix $\gamma$ let $D'$ be the graph with all inspected edges removed and let $U(D)$ denote the even parity sum. The prefix has mass, relative to $U(D)$,
+\[
+ \rho_D(\gamma) G_{D'}(yz),\qquad
+ \rho_D(\gamma)=t^{|\gamma|}U(D')/U(D),
+\]
+where $|\gamma|$ is the number of traversed edges. This follows by fixing traversed parities to one and skipped parities to zero. The sum of $\rho_D$ over the admissible prefixes is at most $G_D(0y)$, because each is a complete first-arrival trail for sources $0y$, with arbitrary even remainder. The prefix is empty for $y=0$. In the remaining graph, with the inherited edge orders, the same argument stopped at the first visit to $w$ bounds the mass of continuations visiting $w$ relative to $U(D')$ by $G_{D'}(yw)G_D(wz)$, using monotonicity on the graph after the second cut. The vacuum ratios telescope, giving
+\[
+ G_D(0z)\Prob_D^{0z,\varnothing}(T_y<T_w<\infty)
+ \le G_D(0y)G_D(yw)G_D(wz).
+\] Reverse the visit order for the other term and sum by \eqref{e:partition} as in Lemma~\ref{l:mix}. Equal vertices follow from \eqref{e:back1}.
+
+For \eqref{e:miss}, fix $u,L$ and first require a path from $u$ to $0$ inside $Q_M$. The limiting mass lost by this restriction is at most
+\[
+ a_u G(u)\,\eta_{0u}(0\text{ does not connect to }u\text{ inside }Q_M).
+\]
+Indeed use \eqref{e:root} with the test that no such path exists in the sum and then retain only the second current on the switched side. This tends to zero as $M\to\infty$ by the fixed-pair property in Section~\ref{s:finite}.
+
+Condition on the domain and the ordered exploration up to the target, including the skipped parities. Do not condition on the existence of the local path. Let $D'$ omit all inspected edges. On $D'$ the first current is sourceless with the usual weights, independently of the second, which is sourceless on $D$. This follows from the same parity disintegration. Every inspected edge has an endpoint on $\Gamma$. If a local path exists, follow it from $u$ to its first vertex $y$ on $\Gamma$ and let $x$ be the vertex immediately before $y$. On the event in \eqref{e:miss} such an $x$ exists. The prefix from $u$ to $x$ avoids $\Gamma$ and uses only edges of $D'$. Discard the requirement that the last edge $xy$ be occupied. By switching along a common path as in \cite[(4.43)--(4.44)]{P},
+\[
+ \Prob_{D',D}^{\varnothing,\varnothing}
+  (u\con x\text{ using only edges of }D'\text{ in the sum})
+ \le G_{D'}(ux)G_D(ux)\le G_D(ux)^2.
+\]
+Only edges available to both currents are switched. A skipped edge has even parity in the first current and may carry positive count. The edge $xy$ need not be common.
+
+Write $B_M$ for a connection from $u$ to $0$ in the sum inside $Q_M$. Taking the union bound, using full-lattice correlations and averaging over the exploration gives, in the finite experiment rooted at zero,
+\[
+ \Prob_{\mathrm{mix},0}(B_M,\,\mathrm{dist}(u,\Gamma)>L)
+ \le \sum_{\substack{y\in Q_M\\|y-u|>L}}\E_{\mathrm{mix},0}J_y
+       \sum_{x\sim y}\langle\sigma_u\sigma_x\rangle_{K_n}^{\,2}.
+\]
+First let $n\to\infty$ at fixed $M$, applying \eqref{e:back1}. For $x\sim y$, Griffiths' inequality gives $G(x-u)G(e_1)\le G(y-u)$. Finally send $M\to\infty$, using the localization error above. This proves \eqref{e:miss} with $C=2d/G(e_1)^2$.
+\end{proof}
+
+\paragraph{Choice of radii.}
+Define $A(t)=\sup\{a_y:\theta\cdot y\le t\}$ for positive integers $t$. By \eqref{e:sector} and \eqref{e:one},
+\[
+ 1\le A(t)\le C(1+t)^{d-2}.
+\]
+Indeed compare to a lattice point strictly beyond level $t$ at distance $O_d(t+1)$ on a signed coordinate axis and use $G(y)a_y\le1$. Take $p=(3d-8)/2$, so $d-2<p<2d-6$ precisely for $d>4$. There are arbitrarily large integers $R$ such that
+\begin{equation}\label{e:record}
+ A(t)\le A(R)(t/R)^p \qquad(t\ge R,\ t\in\Z).
+\end{equation}
+Maximize $A(t)t^{-p}$ on successive integer tails. It tends to zero. Use these radii and set
+\[
+ S_R=\{u:R<\theta\cdot u\le2R,\ |u|\le3R\},\quad
+ b_u=1,\quad V_R=\frac{1}{D_R}\sum_{u\in S_R}
+ \frac{I_u\ind_{\{\mathrm{dist}(u,\Gamma)\le L\}}}{a_u}.
+\]
+A ball of Euclidean radius $R/4$ about $3R\theta/2$ lies in the slab, so $D_R\asymp R^2$ by \eqref{e:hd}. For $R>h$, $a_u\ge c$ on the slab and $a_u\ge A(R)$ there, using the strict inequality at its lower face. For any $y$ apply \eqref{e:record} at $t=\max(R,\lceil\sqrt d\,|y|\rceil)$ to obtain
+\[
+ a_y\le C A(R)(1+|y|/R)^p .
+\]
+
+First fix $L$ and take $R\ge2\sqrt d\,L$. Counting the sites within distance $L$ of each trail vertex gives
+\[
+ V_R\le \frac{C_L}{D_R A(R)}\sum_{y\in Q_{4R}}J_y .
+\]
+By \eqref{e:back2} the second moment of the sum is at most
+$C A(R)\sum_{y,w\in Q_{4R}}G(y)G(w-y)\le C A(R)R^4$.
+This bounds $\E_* V_R^2$ by a constant depending on $L$.
+
+For $u\in S_R$ divide the bound \eqref{e:miss} by $a_u$. Where $L<|y-u|\le R/(2\sqrt d)$, the bound is at most $C R^{2-d} L^{4-d}$ since $|u|\ge R/\sqrt d$. For $|y|\le 8R$ and $|y-u|>R/(2\sqrt d)$ use $\sum_{Q_{8R}}G\le C R^2$ and $G(y-u)^2\le C R^{4-2d}$. The cost is at most $C R^{6-2d}$. For $|y|>8R$, dyadic shells of radii $2^j R$ cost in total at most
+$C R^{6-2d}\sum_{j\ge3}2^{j(p+6-2d)}$, finite by the choice of $p$. Summing over $u$ and dividing by $D_R$ costs a factor $|S_R|/D_R=O(R^{d-2})$, giving
+\[
+ \E_*(U_R-V_R)\le C\big(L^{4-d}+R^{4-d}\big).
+\]
+Choose $L$ large and then take sufficiently large selected radii. This proves \eqref{e:trim} and completes both bubble regimes.
+
+\section{Identification of the two limits}
+\begin{proof}[Proof of Theorem~\ref{t:flat}]
+For a single half-space put $\pi_n(r)=\phi_{K_n}(0\con H(\theta_n,r))$. For each fixed $h>0$ we claim
+\begin{equation}\label{e:ratio}
+ \pi_n(r_n-h)/\pi_n(r_n)\to1 .
+\end{equation}
+Otherwise, by monotonicity in the threshold, the ratio is at least some $c>1$ on a subsequence. Pass to a further subsequence with $\theta_n\to\theta$ and take the limiting ratios and moments of Section~\ref{s:finite}. Translation gives $p_n(u)=\pi_n(r_n-\theta_n\cdot u)$. Therefore the two implications in \eqref{e:sector} hold. Lemma~\ref{l:criterion} and Section~\ref{s:bubble} exclude $c>1$. Applying \eqref{e:ratio} at $r_n+h$ treats shifts in the other direction.
+
+For a fixed translation by $a$, sandwich the translated union between unions with every threshold increased or decreased by $h>|a|_2$. The loss in hit probability between the two unions is bounded by the sum of the individual losses. Each is little-oh of the corresponding unshifted hit probability by \eqref{e:ratio}, hence little-oh of the union probability. The number of terms is bounded. This proves $a_u=1$ for every fixed $u$. Now Lemma~\ref{l:criterion} applies on every subsequence with $c=1$. Translation of the targets proves the assertion at any root.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Reaching $\partial Q_r$ from the origin is equivalent to hitting the union of the $2d$ coordinate half-spaces at distance $r$, by nearest-neighbour geometry. This proves \eqref{e:arm}. For any $K_n>K_c$ tending to $K_c$, put $\rho_n=\phi_{K_n}(0\con\infty)>0$. For fixed $n$, the events of reaching successive shells decrease to percolation. Choose $r_n\ge n$ such that
+\[
+ 0\le \phi_{K_n}(0\con\partial Q_{r_n})-\rho_n\le \rho_n/n .
+\]
+The two conditional laws for percolation and the selected shell then differ in total variation by at most $1/n$ since the events are nested. Apply \eqref{e:arm}. This argument uses the joint limit and does not interchange two iterated limits.
+\end{proof}
+
+\section{Finite sets and capacity}\label{s:capacity}
+We give two consequences. In this section we use the localization lemma for the point construction of Cai, Guo, Li and Zeng \cite[Lemma A.4]{CGLZ}. The conditioning theorems above do not require that lemma.
+
+\begin{proposition}\label{p:ends}
+Under $\iic_a$ there is almost surely a unique infinite cluster, and it has one end.
+\end{proposition}
+\begin{proof}
+Write $\mu_z^a=\ph(\,\cdot\mid a\con z)$. The cluster of $a$ is infinite in the limit since every fixed shell around it is reached. For any fixed $b$, exposing the cluster of $a$ gives
+\[
+ \mu_z^a(b\con\partial Q_m,\ b\not\con a)\le\ph(b\con\partial Q_m)
+\]
+when $a,b\in Q_{m-1}$. The exposed cluster is finite almost surely by critical nonpercolation and its complement is free. Replace the nonconnection on the left by nonconnection inside $Q_M$, adding on the right the error
+$\mu_z^a(a\con b,\ a\not\con b\text{ inside }Q_M)$.
+The new left side is a cylinder for $M>m$. Take $z$ to infinity and then $M\to\infty$. The error vanishes by \cite[Lemma A.4]{CGLZ}. Finally let $m\to\infty$. This proves uniqueness by a countable union.
+
+Here are details for the number of ends. Fix $R$ with $a\in Q_R$, let $W$ be the exterior neighbours of $Q_R$ and let $E_L$ be the event that at least two distinct components of the induced graph on $Q_L\setminus Q_R$ meet both $W$ and $\partial Q_L$, for $L>R+1$. In this definition and below, components use open edges. For $z$ outside $Q_L$, condition under $\mu_z^a$ on the edges with both endpoints outside $Q_R$. Some $b\in W$ connects to $z$ in the exterior by the last exit of a path. Choose one measurably. Open a fixed interior path from $a$ to this gate, including its crossing edge, and close every other crossing edge. This assignment guarantees $a\con z$. Its conditional probability is at least a constant $c_R>0$ by finite energy for the original FK law, since conditioning on the hit divides by a probability at most one.
+
+On $E_L$ one of the two components cannot reach the chosen gate within the annulus. Thus
+\[
+ c_R\mu_z^a(E_L)\le
+ \sum_{y\in W}\mu_z^a(y\con\partial Q_L,\ y\not\con a\text{ inside }Q_L).
+\]
+Send $z$ to infinity at fixed $L$ and then let $L$ grow. The right side vanishes by uniqueness and bounded convergence. Two infinite components of the root cluster after removal of $Q_R$ would force $E_L$ for every $L>R+1$. Taking all $R$ proves one-endedness.
+\end{proof}
+
+\begin{corollary}\label{c:cap}
+For a nonempty finite set $A$, define $\FKcap(A)$ as in \cite[Theorem A.1]{CGLZ} by the limit of $\ph(z\con A)/G(z)$ as $|z|\to\infty$. Then
+\[
+ \frac{\phi_{K_n}(A\con T_n)}{p_n(0)}\to\FKcap(A),\qquad
+ \lim_{K\downarrow K_c}
+ \frac{\phi_K(A\con\infty)}{\phi_K(0\con\infty)}=\FKcap(A)
+\]
+under the hypotheses of Theorem~\ref{t:flat} in the first limit. A connection from a set means a connection from at least one of its members.
+\end{corollary}
+\begin{proof}
+For each nonempty $S\subseteq A$ fix $a\in S$. Given a hit from $a$, the event that every member of $S$ hits contains the event that all members connect to $a$ inside $Q_M$, once the target is outside $Q_M$. It is contained in the event that all reach $\partial Q_M$ for $S$ in the interior. This sandwich also holds for percolation. First take the conditioning limit and then let $M\to\infty$. By Proposition~\ref{p:ends} the limits of both bounds are $\iic_a(a\con b\text{ for every }b\in S)$. The normalization for $a$ has ratio tending to one by Theorem~\ref{t:flat}, or exactly one by translation for percolation. Inclusion-exclusion gives precisely \cite[(A.2)]{CGLZ}.
+\end{proof}
+
+\paragraph{Scope of computation and AI assistance.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+The Lean supplement checks selected steps, including common-edge switching for labelled copies at a fixed total, record radii, shell estimates and averaging with truncation. The construction of the FK and current laws, the application of these estimates to the explored lattice and the full convergence proofs remain on paper. No numerical experiment is used as a proof.
+
+\begin{thebibliography}{CGLZ}
+\raggedright
+\small
+\bibitem[ADC]{ADC} M. Aizenman and H. Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and $\phi_4^4$ models.
+\emph{Ann. of Math.} \textbf{194} (2021), 163--235. \arx{1912.07973}.
+\bibitem[ADS]{ADS} M. Aizenman, H. Duminil-Copin and V. Sidoravicius.
+Random currents and continuity of Ising model's spontaneous magnetization.
+\emph{Comm. Math. Phys.} \textbf{334} (2015), 719--742. \arx{1311.1937}.
+\bibitem[Bod]{Bod} T. Bodineau.
+Translation invariant Gibbs states for the Ising model. \arx{math/0409079}.
+\bibitem[CGLZ]{CGLZ} Z. Cai, H. Guo, X. Li and Y. Zeng.
+Capacity for critical level-set percolation of the metric-graph Gaussian free field.
+\arx{2612.23975v2}, Appendix A.
+\bibitem[CCHS]{CCHS} S. Chatterjee, P. Chinmay, J. Hanson and P. Sosoe.
+Robust construction of the incipient infinite cluster in high dimensional critical percolation. \arx{2502.10882}.
+\bibitem[DC]{D} H. Duminil-Copin.
+Random currents expansion of the Ising model. \arx{1607.06933}.
+\bibitem[DP]{DP} H. Duminil-Copin and R. Panis.
+New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions.
+\arx{2404.05700}.
+\bibitem[EGPS]{EGPS} D. van Engelenburg, C. Garban, R. Panis and F. Severo.
+One-arm exponents of the high-dimensional Ising model. \arx{2510.23423}.
+\bibitem[LMX]{LMX} X. Li, W. Mei and A. Xia.
+Scaling relations for the three-dimensional Ising model. \arx{2612.27027}.
+\bibitem[LW]{LW} T. Lupu and W. Werner.
+A note on Ising random currents, Ising-FK, loop-soups and the Gaussian free field.
+\emph{Electron. Commun. Probab.} \textbf{21} (2016). \arx{1511.05524}.
+\bibitem[Pan]{P} R. Panis.
+The incipient infinite cluster of the FK-Ising model in dimensions $d\ge3$ and the susceptibility of the high-dimensional Ising model.
+\emph{Probab. Theory Related Fields} \textbf{194} (2026), 2055--2097.
+\href{https://doi.org/10.1007/s00440-025-01452-y}{doi:10.1007/s00440-025-01452-y}.
+Numbering follows \arx{2406.15243v2}.
+\bibitem[Pei]{Pei} Y. R. Pei.
+Polynomial one-arm decay for the critical Ising model in dimension three. \arx{2612.12311}.
+\bibitem[Rao]{Rao} A. Raoufi.
+Translation-invariant Gibbs states of Ising model: general setting. \arx{1710.07608}.
+\bibitem[Zah]{Zah} A. Zahid.
+Random currents and logarithmic critical behaviour of the four-dimensional Ising model.
+\href{https://hexagonmath.org/abs/2612.02821v1}{Hexagon 2612.02821v1} (2026), p.~27, (4.16).
+\end{thebibliography}
+\end{document}
